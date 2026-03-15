@@ -21,9 +21,9 @@ gem "solid_queue"
 gem "solid_cable"
 gem "kaminari"
 gem "jsonapi-serializer"
-gem 'test-prof'
-gem 'sidekiq'
-gem 'sidekiq-cron'
+gem "test-prof"
+gem "sidekiq"
+gem "sidekiq-cron"
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
@@ -42,9 +42,9 @@ gem "image_processing", "~> 1.2"
 group :test do
   gem "rspec-rails"
   gem "factory_bot_rails"
-  gem 'fakeredis', require: 'fakeredis/rspec'
+  gem "fakeredis", require: "fakeredis/rspec"
   gem "shoulda-matchers", "~> 7.0"
-  gem 'database_cleaner-active_record'
+  gem "database_cleaner-active_record"
 end
 
 

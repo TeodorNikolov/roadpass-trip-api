@@ -1,7 +1,6 @@
 module Api
   module V1
     class TripListSerializer
-
       attr_reader :trip
 
       def initialize(trip)

@@ -1,5 +1,4 @@
 class TripsQuery
-
   def initialize(scope = Trip.all, params = {})
     @scope = scope
     @params = params

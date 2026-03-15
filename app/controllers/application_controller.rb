@@ -1,6 +1,5 @@
 class ApplicationController < ActionController::API
   include ActionController::RequestForgeryProtection
-  #protect_from_forgery with: :null_session
 
   # Simulate a current_user in tests
   def current_user

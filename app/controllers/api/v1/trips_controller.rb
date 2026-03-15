@@ -20,7 +20,7 @@ module Api
         trip = Trip.find(params[:id])
         render json: Api::V1::TripSerializer.new(trip).serializable_hash, status: :ok
       rescue ActiveRecord::RecordNotFound
-        render json: { errors: ["Trip not found"] }, status: :not_found
+        render json: { errors: [ "Trip not found" ] }, status: :not_found
       end
 
       # POST /api/v1/trips
