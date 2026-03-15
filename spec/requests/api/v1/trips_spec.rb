@@ -2,7 +2,7 @@
 require "rails_helper"
 
 RSpec.describe "Trips API", type: :request do
-  let!(:trip1) do
+  let!(:trip_to_beach) do
     Trip.create!(
       name: "Beach Paradise",
       image_url: "https://example.com/beach.jpg",
@@ -12,7 +12,7 @@ RSpec.describe "Trips API", type: :request do
     )
   end
 
-  let!(:trip2) do
+  let!(:trip_to_mountain) do
     Trip.create!(
       name: "Mountain Adventure",
       image_url: "https://example.com/mountain.jpg",
@@ -63,7 +63,7 @@ RSpec.describe "Trips API", type: :request do
 
   describe "GET /api/v1/trips/:id" do
     it "returns a single trip" do
-      get "/api/v1/trips/#{trip1.id}"
+      get "/api/v1/trips/#{trip_to_beach.id}"
       expect(response).to have_http_status(:ok)
 
       json = JSON.parse(response.body)

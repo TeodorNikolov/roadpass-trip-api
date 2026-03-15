@@ -14,25 +14,25 @@ RSpec.describe Trip, type: :model do
   end
 
   describe "scopes" do
-    let!(:trip1) { create(:trip, name: "Paris Trip", rating: 5) }
-    let!(:trip2) { create(:trip, name: "London Trip", rating: 3) }
+    let!(:trip_to_paris) { create(:trip, name: "Paris Trip", rating: 5) }
+    let!(:trip_to_london) { create(:trip, name: "London Trip", rating: 3) }
 
     it "searches by name" do
-      expect(Trip.search("paris")).to include(trip1)
-      expect(Trip.search("paris")).not_to include(trip2)
+      expect(Trip.search("paris")).to include trip_to_paris
+      expect(Trip.search("paris")).not_to include trip_to_london
     end
 
     it "filters by minimum rating" do
-      expect(Trip.min_rating(4)).to include(trip1)
-      expect(Trip.min_rating(4)).not_to include(trip2)
+      expect(Trip.min_rating(4)).to include trip_to_paris
+      expect(Trip.min_rating(4)).not_to include trip_to_london
     end
 
     it "sorts ascending" do
-      expect(Trip.sorted("asc").first).to eq(trip2)
+      expect(Trip.sorted("asc").first).to eq trip_to_london
     end
 
     it "sorts descending" do
-      expect(Trip.sorted("desc").first).to eq(trip1)
+      expect(Trip.sorted("desc").first).to eq trip_to_paris
     end
   end
 end

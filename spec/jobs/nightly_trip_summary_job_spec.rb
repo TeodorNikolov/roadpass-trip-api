@@ -17,9 +17,9 @@ RSpec.describe NightlyTripSummaryJob, type: :job do
       log_output.rewind
       logs = log_output.string
 
-      expect(logs).to include("=== Nightly Trip Ratings Summary ===")
-      expect(logs).to include("Rating 5: 2 trip(s)")
-      expect(logs).to include("Rating 4: 1 trip(s)")
+      expect(logs).to include "=== Nightly Trip Ratings Summary ==="
+      expect(logs).to include "Rating 5: 2 trip(s)"
+      expect(logs).to include "Rating 4: 1 trip(s)"
     end
   end
 end

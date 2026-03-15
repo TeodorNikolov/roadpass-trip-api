@@ -8,8 +8,8 @@ RSpec.describe Api::V1::TripSerializer do
 
     attributes = serialized[:data][:attributes]
 
-    expect(attributes[:name]).to eq(trip.name)
-    expect(attributes[:rating]).to eq(trip.rating)
-    expect(attributes[:short_description]).to eq(trip.short_description)
+    expect(attributes[:name]).to eq trip.name
+    expect(attributes[:rating]).to eq trip.rating
+    expect(attributes[:short_description]).to eq trip.short_description
   end
 end

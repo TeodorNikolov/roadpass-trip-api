@@ -17,17 +17,20 @@ class Trip < ApplicationRecord
             inclusion: { in: 1..5 }
 
   scope :search, ->(term) {
-    term.present? ? where("LOWER(name) LIKE ?", "%#{term.downcase}%") : all
+    return all if term.blank?
+
+    where("name ILIKE ?", "%#{sanitize_sql_like(term)}%")
   }
 
   scope :min_rating, ->(rating) {
-    rating.present? ? where("rating >= ?", rating.to_i) : all
+    return all if rating.blank?
+
+    where("rating >= ?", rating.to_i)
   }
 
   scope :sorted, ->(sort) {
-    return order(name: :asc) if sort.blank?
-
     direction = %w[asc desc].include?(sort) ? sort : "asc"
+
     order(rating: direction)
   }
 

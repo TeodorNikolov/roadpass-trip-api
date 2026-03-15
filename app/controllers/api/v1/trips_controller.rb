@@ -26,11 +26,11 @@ module Api
       # POST /api/v1/trips
       def create
         trip = Trip.new(trip_params)
-        if trip.save
-          render json: Api::V1::TripSerializer.new(trip).serializable_hash, status: :created
-        else
-          render json: { errors: trip.errors.full_messages }, status: :unprocessable_entity
-        end
+        trip.save!
+
+        render json: Api::V1::TripSerializer.new(trip).serializable_hash, status: :created
+      rescue ActiveRecord::RecordInvalid => e
+        render json: { errors: e.record.errors.full_messages }, status: :unprocessable_entity
       end
 
       private
