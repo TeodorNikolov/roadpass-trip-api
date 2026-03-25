@@ -363,7 +363,7 @@ GEM
       net-ssh (>= 2.8.0)
       ostruct
     stringio (3.2.0)
-    test-prof (1.5.2)
+    test-prof (1.6.0)
     thor (1.5.0)
     thruster (0.1.19)
     thruster (0.1.19-x86_64-linux)
